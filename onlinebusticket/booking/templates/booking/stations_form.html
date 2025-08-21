@@ -1,0 +1,10 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+{% block content %}
+    <h2>Add New Station</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Station</button>
+    </form>
+{% endblock %}

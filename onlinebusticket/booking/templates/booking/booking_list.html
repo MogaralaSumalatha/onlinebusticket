@@ -1,0 +1,14 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Ticket Booking List</h2>
+    <ul>
+        {% for booking in bookings %}
+            <li>
+                <a href="{% url 'booking:booking_detail' booking.pk %}">
+                    Booking ID: {{ booking.id }} - Customer: {{ booking.customer.name }} - Bus: {{ booking.bus.bus_number }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

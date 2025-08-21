@@ -1,0 +1,14 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Add Fare</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Fare</button>
+    </form>
+    <br>
+    <a href="{% url 'booking:fare_list' %}">View All Fares</a>
+</div>
+{% endblock %}

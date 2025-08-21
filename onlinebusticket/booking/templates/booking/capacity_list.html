@@ -1,0 +1,15 @@
+
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Bus Capacity List</h2>
+    <ul>
+        {% for capacity in capacities %}
+            <li>
+                <a href="{% url 'booking:capacity_detail' capacity.pk %}">
+                    Bus Number: {{ capacity.bus_number }} - Total Seats: {{ capacity.total_seats }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

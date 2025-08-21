@@ -1,0 +1,14 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Customer List</h2>
+    <ul>
+        {% for customer in customers %}
+            <li>
+                <a href="{% url 'booking:customer_detail' customer.pk %}">
+                    Customer: {{ customer.first_name }} - Email: {{ customer.email_id }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

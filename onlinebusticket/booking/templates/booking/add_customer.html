@@ -1,0 +1,14 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Add Customer</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Customer</button>
+    </form>
+    <br>
+    <a href="{% url 'booking:customer_list' %}">Back to Booking List</a>
+</div>
+{% endblock %}

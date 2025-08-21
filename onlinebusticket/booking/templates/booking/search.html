@@ -1,0 +1,50 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Search Buses</h2>
+    <form method="get" action="" class="form">
+        <label for="source">Source Station:</label>
+        <select name="source" id="source">
+            <option value="">--Select Source--</option>
+            {% for station in stations %}
+                <option value="{{ station.id }}"
+                    {% if station.id|stringformat:"s" == selected_source %}selected{% endif %}>
+                    {{ station.station_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="destination">Destination Station:</label>
+        <select name="destination" id="destination">
+            <option value="">--Select Destination--</option>
+            {% for station in stations %}
+                <option value="{{ station.id }}"
+                    {% if station.id|stringformat:"s" == selected_destination %}selected{% endif %}>
+                    {{ station.station_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% if buses %}
+        <h3>Available Buses:</h3>
+        <ul class="bus-list">
+            {% for bus in buses %}
+                <li>
+                    <strong>Bus Number:</strong> {{ bus.bus_number }}<br>
+                    <strong>Bus Name:</strong> {{ bus.bus_name }}<br>
+                    <strong>Route:</strong> {{ bus.route_number|default:"N/A" }}<br>
+                    <strong>Capacity:</strong> {{ bus.capacity }}<br>
+                    <strong>Departure:</strong> {{ bus.departure_time }}<br>
+                    <strong>Arrival:</strong> {{ bus.arrival_time }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif request.GET %}
+        <p>No buses found for the selected route.</p>
+    {% endif %}
+{% endblock %}

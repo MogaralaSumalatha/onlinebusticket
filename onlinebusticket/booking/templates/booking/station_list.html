@@ -1,0 +1,21 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+    <h2>List of Stations</h2>
+    <ul>
+        {% for station in stations %}
+            {% if station.station_id %}
+                <li>
+                    <a href="{% url 'booking:station_detail' pk=station.station_id %}">
+                        {{ station.station_name }} - {{ station.location }}
+                    </a>
+                </li>
+            {% else %}
+                <li>
+                    {{ station.station_name }} - {{ station.location }}
+                </li>
+            {% endif %}
+        {% empty %}
+            <p>No stations available.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

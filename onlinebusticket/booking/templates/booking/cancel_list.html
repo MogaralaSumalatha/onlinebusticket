@@ -1,0 +1,15 @@
+<!-- booking/templates/booking/cancel_list.html -->
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Ticket Cancellation List</h2>
+    <ul>
+        {% for cancellation in cancellations %}
+            <li>
+                <a href="{% url 'booking:cancel_detail' cancellation.pk %}">
+                    Cancellation ID: {{ cancellation.id }} - Customer: {{ cancellation.customer.name }} - Booking: {{ cancellation.booking.id }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

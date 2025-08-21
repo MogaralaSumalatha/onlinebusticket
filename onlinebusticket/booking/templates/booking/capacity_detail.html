@@ -1,0 +1,9 @@
+
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Bus Capacity Details</h2>
+    <p><strong>Bus Number:</strong> {{ capacity.bus_number }}</p>
+    <p><strong>Total Seats:</strong> {{ capacity.total_seats }}</p>
+    <p><strong>Available Seats:</strong> {{ capacity.available_seats }}</p>
+{% endblock %}

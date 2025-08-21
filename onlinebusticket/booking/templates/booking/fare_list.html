@@ -1,0 +1,14 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>List of Fares</h2>
+    <ul>
+    {% for fare in fares %}
+        <li>
+            <a href="{% url 'booking:fare_detail' fare.pk %}">
+                Fare ID: {{ fare.pk }} - Amount: {{ fare.amount }}
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock %}

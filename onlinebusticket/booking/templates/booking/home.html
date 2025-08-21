@@ -1,0 +1,21 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+{% block title %}Home - Bus Booking{% endblock %}
+<head>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+{% block content %}
+<div class="container">
+    <h1>Welcome to Online Bus Ticket Booking</h1>
+    <p>Book your bus tickets easily and quickly!</p>
+
+    <div class="buttons">
+        <a href="{% url 'booking:search' %}" class="btn">Search Buses</a>
+         <a href="{% url 'booking:stations_form' %}">Add Stations</a>
+        <a href="{% url 'booking:book_ticket' %}" class="btn">Book Tickets</a>
+        <a href="{% url 'booking:cancel_ticket' %}" class="btn">Cancel Tickets</a>
+
+
+    </div>
+</div>
+{% endblock %}

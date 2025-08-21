@@ -1,0 +1,8 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Fare Details</h2>
+    <p><strong>Fare ID:</strong> {{ fare.pk }}</p>
+    <p><strong>Amount:</strong> {{ fare.amount }}</p>
+    <p><strong>Description:</strong> {{ fare.description }}</p>  <!-- If you have a description field -->
+{% endblock %}

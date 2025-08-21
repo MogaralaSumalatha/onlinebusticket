@@ -1,0 +1,15 @@
+<!-- booking/templates/booking/route_list.html -->
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Route List</h2>
+    <ul>
+        {% for route in routes %}
+            <li>
+                <a href="{% url 'booking:route_detail' route.pk %}">
+                    Route Number: {{ route.route_number }} - Source: {{ route.source_station }} - Destination: {{ route.destination_station }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+
+{% extends 'booking/base.html' %}
+
+{% block content %}
+    <h2>Route Details</h2>
+    <p><strong>Route Number:</strong> {{ route.route_number }}</p>
+    <p><strong>Source Station:</strong> {{ route.source_station }}</p>
+    <p><strong>Destination Station:</strong> {{ route.destination_station }}</p>
+    <p><strong>Distance:</strong> {{ route.distance }} km</p>
+{% endblock %}

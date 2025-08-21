@@ -1,0 +1,6 @@
+{% extends 'base_generic.html' %}
+{% block content %}
+    <h2>{{ station.station_name }}</h2>
+    <p><strong>Location:</strong> {{ station.location }}</p>
+    <a href="{% url 'booking:station_list' %}">Back to Station List</a>
+{% endblock %}

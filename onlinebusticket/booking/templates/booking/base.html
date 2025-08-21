@@ -1,0 +1,52 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Online Bus Booking</h1>
+    <nav>
+        <a href="{% url 'booking:home' %}">Home</a>
+        <a href="{% url 'booking:search' %}">Search Buses</a>
+        <a href="{% url 'booking:stations_form' %}">Add Stations</a>
+        <a href="{% url 'booking:booking_list' %}">Bookings</a>
+        <a href="{% url 'booking:create_bus' %}">Add Bus</a>
+        <a href="{% url 'booking:book_ticket' %}">Book Ticket</a>
+        <a href="{% url 'booking:cancel_ticket' %}">Cancel Ticket</a>
+        <a href="{% url 'booking:add_customer' %}">customer</a>
+        <a href="{% url 'booking:bus_list' %}">buses</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'booking:dashboard' %}">Dashboard</a>
+            <a href="{% url 'booking:logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'booking:register' %}">Signup</a>
+            <a href="{% url 'booking:login' %}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    <!-- Page specific content will go here -->
+    {% endblock %}
+</main>
+
+<footer>
+    &copy; 2025 Online Bus Booking. All rights reserved.
+</footer>
+
+</body>
+</html>

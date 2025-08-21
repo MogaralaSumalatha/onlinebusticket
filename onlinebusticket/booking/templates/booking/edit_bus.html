@@ -1,0 +1,13 @@
+{% extends 'booking/base.html' %}
+
+{% block content %}
+<h1>Edit Bus</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Changes</button>
+</form>
+
+<a href="{% url 'booking:bus_list' %}">Back to Bus List</a>
+{% endblock %}
